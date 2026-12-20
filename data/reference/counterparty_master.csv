@@ -1,0 +1,13 @@
+global_counterparty_id,legal_name,country_code,is_internal,status
+GCP-001,Northstar Foods Inc,US,N,ACTIVE
+GCP-002,Blue Harbor Milling,NL,N,ACTIVE
+GCP-003,Crescent Kitchens Pte Ltd,SG,N,ACTIVE
+GCP-004,Juniper Commodities SA,BR,N,ACTIVE
+GCP-005,Stonebridge Imports Ltd,GB,N,ACTIVE
+GCP-006,Aurora Grainworks KK,JP,N,ACTIVE
+GCP-007,Maple Crown Foods Ltd,CA,N,ACTIVE
+GCP-008,Redwood Provisions LLC,US,N,INACTIVE
+GCP-009,Silverline Trading FZE,AE,N,ACTIVE
+GCP-010,Blue Harbour Milling B.V.,NL,N,ACTIVE
+GCP-011,Meridian Harvest Europe BV,NL,Y,ACTIVE
+GCP-012,Meridian Harvest North America Inc,US,Y,ACTIVE

@@ -1,0 +1,19 @@
+source_system,source_code,global_commodity_id
+AsterTrade,WHT-HRW,GC-WHT
+AsterTrade,WHT-SRW,GC-WHT
+AsterTrade,CRN-YEL,GC-COR
+AsterTrade,SOY-BN,GC-SOY
+AsterTrade,SUG-RAW,GC-SUG
+AsterTrade,RIC-LG,GC-RIC
+BluePeak,WHEAT,GC-WHT
+BluePeak,CORN,GC-COR
+BluePeak,SOYBEANS,GC-SOY
+BluePeak,SUGAR #11,GC-SUG
+BluePeak,COFFEE ARABICA,GC-COF
+BluePeak,RICE,GC-RIC
+CinderFlow,10010,GC-WHT
+CinderFlow,10020,GC-COR
+CinderFlow,10030,GC-SOY
+CinderFlow,10040,GC-SUG
+CinderFlow,10050,GC-COF
+CinderFlow,10060,GC-RIC

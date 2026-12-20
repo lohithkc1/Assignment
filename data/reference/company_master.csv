@@ -1,0 +1,5 @@
+global_company_id,legal_name,region,functional_currency
+GCO-NA,Meridian Harvest North America Inc,North America,USD
+GCO-EU,Meridian Harvest Europe BV,EMEA,EUR
+GCO-SA,Meridian Harvest South America Ltda,South America,USD
+GCO-AP,Meridian Harvest Asia Pte Ltd,Asia Pacific,USD

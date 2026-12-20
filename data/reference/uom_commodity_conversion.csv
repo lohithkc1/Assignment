@@ -1,0 +1,5 @@
+unit_code,global_commodity_id,factor_to_mt
+BU,GC-WHT,0.0272155
+BU,GC-SOY,0.0272155
+BU,GC-COR,0.0254012
+BAG,GC-COF,0.06

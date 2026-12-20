@@ -1,0 +1,7 @@
+unit_code,unit_name,factor_to_mt,notes
+MT,Metric tonne,1,
+KG,Kilogram,0.001,
+LB,Pound,0.00045359237,
+TON,Short ton,0.90718474,US short ton
+BU,Bushel,,Commodity-specific; see uom_commodity_conversion.csv
+BAG,Bag,,Pack size varies by commodity/contract

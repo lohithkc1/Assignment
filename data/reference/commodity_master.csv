@@ -1,0 +1,9 @@
+global_commodity_id,commodity_name,commodity_group,active_flag
+GC-WHT,Wheat,Grains,Y
+GC-COR,Corn,Grains,Y
+GC-SOY,Soybeans,Oilseeds,Y
+GC-SBM,Soybean Meal,Oilseeds,Y
+GC-SUG,Sugar,Softs,Y
+GC-COF,Coffee,Softs,Y
+GC-RIC,Rice,Grains,Y
+GC-CTN,Cotton,Fibres,N
