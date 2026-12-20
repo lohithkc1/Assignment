@@ -122,6 +122,18 @@ def test_unmapped_and_unconvertible_rows_are_kept_but_not_analytics_ready(full):
 
 
 @needs_data
+def test_implausible_measures_and_dates_are_flagged(full):
+    huge = row(full, "AsterTrade:100023")             # 4,500,000 MT of wheat on one contract
+    assert "QUANTITY_OUTLIER" in huge["dq_flags"] and not huge["is_analytics_ready"]
+    tiny = row(full, "BluePeak:100218")               # 5 bushels
+    assert "QUANTITY_OUTLIER" in tiny["dq_flags"]
+    pricey = row(full, "CinderFlow:CF-26-0119")       # wheat at 28,648 USD/MT
+    assert "PRICE_OUTLIER" in pricey["dq_flags"] and not pricey["is_analytics_ready"]
+    future = row(full, "AsterTrade:100086")           # trade date in 2062, entered in 2026
+    assert "IMPLAUSIBLE_TRADE_DATE" in future["dq_flags"]
+
+
+@needs_data
 def test_migrated_contract_is_not_counted_twice(full):
     old, new = row(full, "AsterTrade:100055"), row(full, "BluePeak:100105")
     assert old["superseded_by"] == "BluePeak:100105" and not old["is_analytics_ready"]
