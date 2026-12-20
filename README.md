@@ -21,7 +21,7 @@ pip install -r requirements.txt
 # place the supplied files (see "Data location" below), then:
 python run_pipeline.py                      # all delivered extracts
 python run_pipeline.py --as-of 2026-09-15   # only day 1, to see how day 2 changes the result
-pytest -q                                   # 20 tests
+pytest -q                                   # 21 tests
 ```
 
 **Data location.** The supplied CSVs go in `data/sources/` (the 8 extract files) and `data/reference/`
@@ -41,7 +41,7 @@ pytest -q                                   # 20 tests
 
 Gold tables are written as Parquet and as CSV (to open without tooling).
 
-Result on the supplied data: 477 contracts / 568 contract lines in the current view, 503 lines analytics-ready,
+Result on the supplied data: 477 contracts / 568 contract lines in the current view, 500 lines analytics-ready,
 1 row quarantined, 10 source codes reported as unmapped.
 
 ## Approach in one paragraph
@@ -87,7 +87,8 @@ Each is a decision I would confirm with the business; most are one-line changes.
   patterns: revision rows, full snapshots, and an event log.
 - **Bad data is flagged, not dropped and not repaired.** Every row that can be keyed reaches gold with `dq_flags`,
   `dq_severity` and `is_analytics_ready`. Errors (no quantity, unmapped company or commodity, no conversion factor,
-  unknown side) exclude the row from the mart; warnings do not. Row counts therefore reconcile to the source, and
+  unknown side, a quantity or price far outside the commodity's normal range) exclude the row from the mart;
+  warnings do not. Row counts therefore reconcile to the source, and
   consumers choose how strict to be. Only rows that cannot be keyed go to `quarantine`.
 - **Engineering does not invent master data.** `Maize`, `MH-AP`, `P009` and the other unmapped codes are reported
   in `ref_unmapped` for the governance team instead of being mapped by guesswork. Only case and whitespace are
@@ -128,4 +129,4 @@ Summarised here; the design artifact has the diagram and a prototype-to-producti
 
 ## AI tools
 
-I used Claude to profile the supplied files,I reviewed the findings against the raw files and designed the data pipeline solution.
+I used claude for this assignment: to profile the supplied files. I reviewed the findings against the raw files and designed the pipelines.
