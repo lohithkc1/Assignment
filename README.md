@@ -128,7 +128,4 @@ Summarised here; the design artifact has the diagram and a prototype-to-producti
 
 ## AI tools
 
-<!-- Edit this section so it describes exactly what you did. -->
-I used Claude (Anthropic) for this assignment: to profile the supplied files, to draft the pipeline code, the tests,
-the Mermaid diagrams and this README. I reviewed the findings against the raw files, ran the pipeline and tests
-locally, and I am responsible for the assumptions and design decisions described above.
+I used Claude to profile the supplied files,I reviewed the findings against the raw files and designed the data pipeline solution.
