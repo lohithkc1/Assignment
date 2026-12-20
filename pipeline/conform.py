@@ -119,6 +119,15 @@ def conform(canonical: pd.DataFrame, ref: dict[str, pd.DataFrame]) -> pd.DataFra
     ratio = df["price_per_mt"] / ratio["_median"]
     add_flag(df, is_flat & (df["price_per_mt"] > 0) & ((ratio > 5) | (ratio < 0.2)), "PRICE_OUTLIER")
 
+    # quantity plausibility: a tonnage 50x above or 1000x below the commodity median is
+    # almost certainly a unit or keying error (e.g. kilograms typed into an MT field)
+    qty_ratio = df["quantity_mt"] / df.groupby("global_commodity_id")["quantity_mt"].transform("median")
+    add_flag(df, (qty_ratio > 50) | (qty_ratio < 0.001), "QUANTITY_OUTLIER")
+
+    # trade date plausibility: contracts are entered on or right after the trade date
+    entry_gap = (df["trade_date"] - df["created_ts"].dt.normalize()).dt.days.abs()
+    add_flag(df, entry_gap > 30, "IMPLAUSIBLE_TRADE_DATE")
+
     # header total vs sum of the lines (only sources that supply a control total)
     version_key = ["contract_key", "version_no"]
     totals = df.groupby(version_key).agg(_sum=("quantity_mt", "sum"), _control=("control_total_mt", "max"))
