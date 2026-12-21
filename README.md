@@ -129,4 +129,6 @@ Summarised here; the design artifact has the diagram and a prototype-to-producti
 
 ## AI tools
 
-I used claude for this assignment: to profile the supplied files. I reviewed the findings against the raw files and designed the pipelines.
+I used Claude (Anthropic) throughout this assignment: to profile the supplied files and to
+draft the pipeline code, tests, diagrams and this README. I reviewed the findings against the
+raw files, ran the pipeline and tests locally.
